@@ -524,13 +524,13 @@ fn default_output_dir() -> PathBuf {
     let home = env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" })
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."));
-    home.join("Downloads").join("Media Downloader")
+    home.join("Downloads").join("media-grab")
 }
 
 fn managed_tool_dir() -> Option<PathBuf> {
     env::var_os("LOCALAPPDATA").map(|root| {
         PathBuf::from(root)
-            .join("Media Downloader")
+            .join("media-grab")
             .join("tools")
             .join("2026.12")
     })
@@ -599,7 +599,7 @@ fn download_verified(
     let result = (|| -> Result<(), String> {
         emit_setup(app, component, 0);
         let client = reqwest::blocking::Client::builder()
-            .user_agent(concat!("MediaDownloader/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("media-grab/", env!("CARGO_PKG_VERSION")))
             .connect_timeout(Duration::from_secs(25))
             .timeout(Duration::from_secs(900))
             .build()
@@ -815,9 +815,7 @@ mod tests {
     #[test]
     fn limits_external_links_to_known_destinations() {
         assert_eq!(external_url("website").unwrap(), "https://andreavitolo.it/");
-        assert!(external_url("repository")
-            .unwrap()
-            .ends_with("/media-downloads"));
+        assert!(external_url("repository").unwrap().ends_with("/media-grab"));
         assert!(external_url("https://example.com").is_err());
         assert!(external_url("file:///C:/test").is_err());
     }

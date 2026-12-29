@@ -20,5 +20,5 @@ fn main() {
             media::open_link
         ])
         .run(tauri::generate_context!())
-        .expect("Media Downloader could not start / Impossibile avviare Media Downloader");
+        .expect("media-grab could not start / Impossibile avviare media-grab");
 }

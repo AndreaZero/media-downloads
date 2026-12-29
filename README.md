@@ -1,31 +1,31 @@
 <p align="center">
   <img src="src-tauri/icons/128x128.png" width="92" height="92" alt="">
 </p>
-<h1 align="center">Media Downloader</h1>
+<h1 align="center">media-grab</h1>
 <p align="center"><strong>Save one video, just the audio, or the parts of a playlist you want.</strong></p>
 <p align="center">
-  <a href="https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-Setup-x64.exe"><strong>Install on Windows x64</strong></a>
-  · <a href="https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-Windows-x64.zip">Portable ZIP</a>
-  · <a href="https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-macOS-arm64.dmg">Mac Apple Silicon</a>
-  · <a href="https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-macOS-x64.dmg">Mac Intel</a>
+  <a href="https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-Setup-x64.exe"><strong>Install on Windows x64</strong></a>
+  · <a href="https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-Windows-x64.zip">Portable ZIP</a>
+  · <a href="https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-macOS-arm64.dmg">Mac Apple Silicon</a>
+  · <a href="https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-macOS-x64.dmg">Mac Intel</a>
 </p>
 <p align="center">
   <a href="#english">English</a> · <a href="#italiano">Italiano</a> ·
-  <a href="https://github.com/AndreaZero/media-downloads/releases/latest">Release &amp; SHA-256</a> ·
-  <a href="https://github.com/AndreaZero/media-downloads/issues">Issues</a>
+  <a href="https://github.com/AndreaZero/media-grab/releases/latest">Release &amp; SHA-256</a> ·
+  <a href="https://github.com/AndreaZero/media-grab/issues">Issues</a>
 </p>
 
 ## English
 
-Media Downloader is a desktop app by [Andrea Vitolo](https://andreavitolo.it/) for public YouTube videos and playlists, Instagram Reels and supported video posts. It uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) to read links and [FFmpeg](https://ffmpeg.org/) to merge and convert files locally.
+media-grab is a desktop app by [Andrea Vitolo](https://andreavitolo.it/) for public YouTube videos and playlists, Instagram Reels and supported video posts. It uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) to read links and [FFmpeg](https://ffmpeg.org/) to merge and convert files locally.
 
-<p align="center"><img src="media/Home-en.png" width="820" alt="Media Downloader in English with a link field, video and audio options, quality and destination folder."></p>
+<p align="center"><img src="media/Home-en.png" width="820" alt="media-grab in English with a link field, video and audio options, quality and destination folder."></p>
 
 ### Install
 
-- **Windows x64** · Choose the [installer](https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-Setup-x64.exe) or extract the [portable ZIP](https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-Windows-x64.zip) and open `Media Downloader.exe`. The app uses WebView2. On first launch it checks for yt-dlp, FFmpeg, ffprobe and Deno. If any are missing it needs internet access to download and verify the corresponding packages.
-- **macOS** · Install the tools with `brew install yt-dlp ffmpeg deno`. Open the DMG for [Apple Silicon](https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-macOS-arm64.dmg) or [Intel](https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-macOS-x64.dmg) and drag Media Downloader into Applications.
-- The Windows packages are unsigned. The Mac app is signed ad hoc and is not notarized. The operating system may show a warning. Verify the file against the SHA-256 checksums in the [release](https://github.com/AndreaZero/media-downloads/releases/latest) before running it.
+- **Windows x64** · Choose the [installer](https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-Setup-x64.exe) or extract the [portable ZIP](https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-Windows-x64.zip) and open `media-grab.exe`. The app uses WebView2. On first launch it checks for yt-dlp, FFmpeg, ffprobe and Deno. If any are missing it needs internet access to download and verify the corresponding packages.
+- **macOS** · Install the tools with `brew install yt-dlp ffmpeg deno`. Open the DMG for [Apple Silicon](https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-macOS-arm64.dmg) or [Intel](https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-macOS-x64.dmg) and drag media-grab into Applications.
+- The Windows packages are unsigned. The Mac app is signed ad hoc and is not notarized. The operating system may show a warning. Verify the file against the SHA-256 checksums in the [release](https://github.com/AndreaZero/media-grab/releases/latest) before running it.
 
 ### Save a video or playlist
 
@@ -38,15 +38,15 @@ The quality list is based on a sample video. Other items may have different form
 
 ## Italiano
 
-Media Downloader è un’app desktop di [Andrea Vitolo](https://andreavitolo.it/) per video e playlist pubblici di YouTube, Reel e post video di Instagram supportati. Usa [yt-dlp](https://github.com/yt-dlp/yt-dlp) per analizzare i link e [FFmpeg](https://ffmpeg.org/) per unire e convertire i file sul computer.
+media-grab è un’app desktop di [Andrea Vitolo](https://andreavitolo.it/) per video e playlist pubblici di YouTube, Reel e post video di Instagram supportati. Usa [yt-dlp](https://github.com/yt-dlp/yt-dlp) per analizzare i link e [FFmpeg](https://ffmpeg.org/) per unire e convertire i file sul computer.
 
-<p align="center"><img src="media/Home-it.png" width="820" alt="Media Downloader in italiano con campo per il link, scelta tra video e audio, qualità e cartella."></p>
+<p align="center"><img src="media/Home-it.png" width="820" alt="media-grab in italiano con campo per il link, scelta tra video e audio, qualità e cartella."></p>
 
 ### Installazione
 
-- **Windows x64** · Scarica [l’installer](https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-Setup-x64.exe) oppure estrai lo [ZIP portatile](https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-Windows-x64.zip) e apri `Media Downloader.exe`. L’app usa WebView2. Al primo avvio cerca yt-dlp, FFmpeg, ffprobe e Deno. Se manca uno strumento, serve una connessione per scaricare e verificare il pacchetto corrispondente.
-- **macOS** · Installa gli strumenti con `brew install yt-dlp ffmpeg deno`. Apri il DMG per [Apple Silicon](https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-macOS-arm64.dmg) o [Intel](https://github.com/AndreaZero/media-downloads/releases/latest/download/Media-Downloader-macOS-x64.dmg) e trascina Media Downloader in Applicazioni.
-- I pacchetti Windows non hanno una firma digitale. L’app Mac ha una firma ad hoc e manca la notarizzazione Apple. Il sistema può mostrare un avviso. Prima dell’avvio confronta il codice SHA-256 del file con quello nella [release](https://github.com/AndreaZero/media-downloads/releases/latest).
+- **Windows x64** · Scarica [l’installer](https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-Setup-x64.exe) oppure estrai lo [ZIP portatile](https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-Windows-x64.zip) e apri `media-grab.exe`. L’app usa WebView2. Al primo avvio cerca yt-dlp, FFmpeg, ffprobe e Deno. Se manca uno strumento, serve una connessione per scaricare e verificare il pacchetto corrispondente.
+- **macOS** · Installa gli strumenti con `brew install yt-dlp ffmpeg deno`. Apri il DMG per [Apple Silicon](https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-macOS-arm64.dmg) o [Intel](https://github.com/AndreaZero/media-grab/releases/latest/download/media-grab-macOS-x64.dmg) e trascina media-grab in Applicazioni.
+- I pacchetti Windows non hanno una firma digitale. L’app Mac ha una firma ad hoc e manca la notarizzazione Apple. Il sistema può mostrare un avviso. Prima dell’avvio confronta il codice SHA-256 del file con quello nella [release](https://github.com/AndreaZero/media-grab/releases/latest).
 
 ### Scaricare un video o una playlist
 
@@ -76,6 +76,6 @@ npx playwright install chromium
 node tests/web.cjs
 ```
 
-Windows downloads missing tools into `%LOCALAPPDATA%\Media Downloader\tools\2026.12`. Le versioni e gli hash SHA-256 degli strumenti automatici per Windows sono in [media.rs](src-tauri/src/media.rs). [yt-dlp 2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12) · [FFmpeg 9.1 essentials](https://www.gyan.dev/ffmpeg/builds/) · [Deno 2.9.10](https://github.com/denoland/deno/releases/tag/v2.9.10).
+Windows downloads missing tools into `%LOCALAPPDATA%\media-grab\tools\2026.12`. Le versioni e gli hash SHA-256 degli strumenti automatici per Windows sono in [media.rs](src-tauri/src/media.rs). [yt-dlp 2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12) · [FFmpeg 9.1 essentials](https://www.gyan.dev/ffmpeg/builds/) · [Deno 2.9.10](https://github.com/denoland/deno/releases/tag/v2.9.10).
 
-[Andrea Vitolo](https://andreavitolo.it/) · [GitHub](https://github.com/AndreaZero) · [Report an issue / Segnala un problema](https://github.com/AndreaZero/media-downloads/issues)
+[Andrea Vitolo](https://andreavitolo.it/) · [GitHub](https://github.com/AndreaZero) · [Report an issue / Segnala un problema](https://github.com/AndreaZero/media-grab/issues)

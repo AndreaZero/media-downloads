@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Media Downloader",
-  "version": "0.3.0",
-  "identifier": "it.mediadownloader.desktop",
+  "productName": "media-grab",
+  "version": "0.3.1",
+  "identifier": "it.andreavitolo.media-grab",
   "build": {
     "frontendDist": "../web"
   },
@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Media Downloader",
+        "title": "media-grab",
         "width": 1060,
         "height": 760,
         "minWidth": 780,

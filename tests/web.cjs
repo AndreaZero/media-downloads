@@ -25,7 +25,7 @@ async function main() {
         ({ it }) => {
           const handlers = {};
           const env = {
-            outputDir: 'C:\\Downloads\\Media Downloader',
+            outputDir: 'C:\\Downloads\\media-grab',
             ytDlpAvailable: true,
             ffmpegAvailable: true,
             denoAvailable: true,
@@ -87,6 +87,9 @@ async function main() {
         { it },
       );
       await page.goto(url);
+      assert.equal(await page.title(), 'media-grab');
+      assert.equal((await page.locator('.brand').textContent()).trim(), 'media-grab');
+      assert.equal(await page.locator('#about-title').textContent(), 'media-grab');
       const click = async (selector) => page.locator('#' + selector).click();
       const check = async () => {
         const dims = await page.evaluate(() => [

@@ -1,8 +1,8 @@
 [package]
-name = "media-downloader"
-version = "0.3.0"
+name = "media-grab"
+version = "0.3.1"
 authors = ["Andrea Vitolo"]
-repository = "https://github.com/AndreaZero/media-downloads"
+repository = "https://github.com/AndreaZero/media-grab"
 edition = "2021"
 
 [build-dependencies]
