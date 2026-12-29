@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Media Downloader</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./language.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 1 1 6 6l-2 2m-4 4-2 2a4.25 4.25 0 1 1-6-6l2-2"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7a3 3 0 0 1 3-3h4l3 3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zM2 10h20"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="4"/><path d="m16 10 5-3q1-.5 1 1v8q0 1.5-1 1l-5-3"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 10l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h8M4 18h6"/><path fill="currentColor" d="m17 12 5 3.5-5 3.5z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5.5 4.5q0-3.3 2.9-1.6l12 7.4q2.7 1.7 0 3.4l-12 7.4q-2.9 1.7-2.9-1.6z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <div class="sky" aria-hidden="true">
+    <svg viewBox="0 0 1100 760" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="light"><stop stop-color="#36c8ff"/><stop offset=".35" stop-color="#3866ff"/><stop offset=".7" stop-color="#8054ff"/><stop offset="1" stop-color="#cb71ff"/></linearGradient>
+      </defs>
+      <g id="waves" stroke="url(#light)" fill="none"></g>
+    </svg>
+  </div>
+  <header>
+    <div class="brand"><span class="logo"><svg><use href="#download"/></svg></span>Media Downloader</div>
+    <div class="tools">
+      <span id="status" role="status">Avvio</span>
+      <div id="languages" role="group" aria-label="Lingua / Language">
+        <button lang="it" title="Italiano" data-lang="it" aria-pressed="true">IT</button>
+        <button lang="en" title="English" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="about-button" data-label="about" data-tip="about" class="round" aria-label="Informazioni e guida" title="Informazioni e guida"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <h1 data-text="heading">Nuovo download</h1>
+      <div class="sources">
+        <span><svg viewBox="0 0 24 24" stroke="none"><rect x="0" y="4" width="24" height="16" rx="5" fill="#ff344d"/><path fill="white" d="M10 8v8l7-4z"/></svg>YouTube</span>
+        <span><svg viewBox="0 0 24 24" stroke-width="2.3"><defs><linearGradient id="ig" x1="0" x2=".8" y1="1" y2="0"><stop stop-color="#ffd564"/><stop offset=".5" stop-color="#ff4882"/><stop offset="1" stop-color="#aa79ff"/></linearGradient></defs><g stroke="url(#ig)"><rect x="2.7" y="2.7" width="18.6" height="18.6" rx="5.6"/><circle cx="12" cy="12" r="4.3"/></g><circle cx="17.6" cy="6.6" r="1.25" fill="#d662ef" stroke="none"/></svg>Instagram</span>
+      </div>
+    </div>
+    <form novalidate id="link-form" class="glass">
+      <svg class="link-icon"><use href="#link"/></svg>
+      <input id="url-input" data-label="input" data-placeholder="placeholder" aria-label="Link al video, Reel o playlist" type="url" autocomplete="off" spellcheck="false" placeholder="Incolla il link di un video, Reel o playlist" required>
+      <button id="clear-button" data-label="clear" aria-label="Cancella link" type="button" hidden><svg><use href="#close"/></svg></button>
+      <button id="paste-button" data-tip="pasteTip" data-label="pasteTip" type="button" title="Incolla dagli appunti"><svg viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 12h6m-6 4h4"/><rect x="8" y="3" width="8" height="4" rx="1.6"/></svg><span data-text="paste">Incolla</span></button>
+      <button id="analyze-button" class="primary" type="submit" disabled><span>Analizza</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <div id="dependency-note" role="status" hidden><span id="dependency-message"></span><button id="retry-setup" data-text="retry" type="button" hidden>Riprova</button></div>
+    <div class="workspace">
+      <section class="glass preview" data-label="preview" aria-label="Anteprima" aria-live="polite">
+        <div id="empty-state">
+          <div class="art" aria-hidden="true">
+            <div class="orbit"></div><div class="orbit second"></div>
+            <div class="tile back"></div><div class="tile middle"></div>
+            <div class="tile front"><svg><use href="#play"/></svg></div>
+            <div class="mini music"><svg><use href="#note"/></svg></div>
+            <div class="mini collection"><svg><use href="#list"/></svg></div>
+          </div>
+          <h2 id="empty-title">Anteprima</h2>
+          <p id="empty-copy">Analizza un link per vedere il video<br>o scegliere i contenuti della playlist.</p>
+        </div>
+        <div id="media-preview" hidden>
+          <div id="cover">
+            <svg><use href="#play"/></svg>
+            <img id="thumbnail" referrerpolicy="no-referrer" alt="" hidden>
+            <span id="duration" hidden></span>
+          </div>
+          <div class="details">
+            <svg id="playlist-icon" hidden><use href="#list"/></svg>
+            <div><h2 id="media-title"></h2><p id="media-meta"></p></div>
+          </div>
+          <fieldset id="playlist-choice" hidden>
+            <div class="selection">
+              <label><input id="playlist-toggle" type="checkbox"><span data-text="all">Tutta la playlist</span></label>
+              <span id="playlist-description"></span>
+            </div>
+            <div id="playlist-items"></div>
+          </fieldset>
+        </div>
+      </section>
+      <section class="glass options" data-label="options" aria-label="Opzioni di download">
+        <div class="segmented" data-label="type" role="group" aria-label="Tipo di download">
+          <button id="video-tab" aria-pressed="true"><svg><use href="#video"/></svg>Video</button>
+          <button id="audio-tab" aria-pressed="false"><svg><use href="#note"/></svg>Audio</button>
+        </div>
+        <div class="field">
+          <label for="quality-select" id="quality-label">Qualità video</label>
+          <div class="control">
+            <svg class="quality-icon" viewBox="0 0 24 24"><path d="M4 19v-3m5 3v-7m5 7V8m5 11V4" stroke-width="2.6"/></svg>
+            <select id="quality-select"></select>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="field">
+          <label for="choose-folder" data-text="saveTo">Salva in</label>
+          <button id="choose-folder" class="control"><svg><use href="#folder"/></svg><span id="folder-path" dir="auto">Caricamento…</span><span class="change" data-text="change">Cambia</span></button>
+        </div>
+        <button id="download-button" class="primary" disabled><svg><use href="#download"/></svg><span>Scarica video</span></button>
+        <button id="cancel-button" hidden><svg><use href="#close"/></svg><span data-text="cancel">Annulla download</span></button>
+      </section>
+    </div>
+    <section id="progress-card" class="glass" hidden>
+      <div class="progress-head">
+        <strong id="progress-title" role="status"></strong>
+        <span id="progress-detail"></span><strong id="progress-percent"></strong>
+        <button id="open-folder" hidden><svg><use href="#folder"/></svg><span data-text="openFolder">Apri cartella</span></button>
+      </div>
+      <progress id="progress-fill" data-label="progress" max="100" value="0" aria-label="Avanzamento"></progress>
+    </section>
+    <footer>
+      <span data-text="permission">Scarica solo contenuti per cui hai il permesso.</span>
+      <nav aria-label="Andrea Vitolo">
+        <button data-link="website" title="andreavitolo.it">Andrea Vitolo</button>
+        <button data-link="repository" title="GitHub · Media Downloader">GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+      </nav>
+    </footer>
+  </main>
+  <dialog id="about" class="glass" aria-labelledby="about-title">
+    <button id="dismiss" data-label="close" class="round" aria-label="Chiudi"><svg><use href="#close"/></svg></button>
+    <h2 id="about-title">Media Downloader</h2>
+    <p id="version"></p>
+    <h3 data-text="guideTitle"></h3>
+    <p data-text="guide"></p>
+    <h3 data-text="formatTitle"></h3>
+    <p data-text="format"></p>
+    <div class="credits">
+      <div><p data-text="by"></p><strong>Andrea Vitolo</strong></div>
+      <button data-link="website">andreavitolo.it ↗</button>
+    </div>
+    <nav class="links" aria-label="GitHub">
+      <button data-link="author" data-text="githubProfile"></button>
+      <button data-link="repository" data-text="repository"></button>
+      <button data-link="releases" data-text="releases"></button>
+    </nav>
+  </dialog>
+  <div id="toast" role="alert" hidden></div>
+</body>
+</html>

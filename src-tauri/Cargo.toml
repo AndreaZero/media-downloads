@@ -1,0 +1,21 @@
+[package]
+name = "media-downloader"
+version = "0.3.0"
+authors = ["Andrea Vitolo"]
+repository = "https://github.com/AndreaZero/media-downloads"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "rustls"] }
+sha2 = "0.10"
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }

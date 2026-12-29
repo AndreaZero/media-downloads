@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+src-tauri/target/
+src-tauri/gen/
+outputs/
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+*.log
+node_modules/
+# Retired Python prototype, kept locally only
+/app.py
+/downloader.py
+/requirements.txt

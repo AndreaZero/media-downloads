@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="glass" x1="0" x2=".83" y1="0" y2="1">
+      <stop stop-color="#8ef5ff"/>
+      <stop offset=".27" stop-color="#359fff"/>
+      <stop offset=".60" stop-color="#454df6"/>
+      <stop offset="1" stop-color="#a43dff"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#e6fbff"/>
+      <stop offset=".54" stop-color="#7ebcff"/>
+      <stop offset="1" stop-color="#dec2ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".2" y1=".1" x2=".3" y2=".8">
+      <stop stop-color="white" stop-opacity=".42"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="49" y="49" width="926" height="926" rx="245" fill="url(#glass)" stroke="url(#edge)" stroke-width="16"/>
+  <path d="M75 354Q60 76 334 75H700Q942 68 948 287Q519 216 75 643Z" fill="url(#shine)"/>
+  <path d="M512 237V611 M342 449L512 619L682 449 M236 625V674Q236 781 343 781H681Q788 781 788 674V625" stroke="#3519aa" stroke-opacity=".28" stroke-width="88" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 12)"/>
+  <path d="M512 237V611 M342 449L512 619L682 449 M236 625V674Q236 781 343 781H681Q788 781 788 674V625" stroke="white" stroke-width="84" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

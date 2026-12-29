@@ -1,0 +1,83 @@
+name: Build desktop packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS Apple Silicon
+            runner: macos-latest
+            target: aarch64-apple-darwin
+            bundle: dmg
+            asset: Media-Downloader-macOS-arm64
+          - name: macOS Intel
+            runner: macos-latest
+            target: x86_64-apple-darwin
+            bundle: dmg
+            asset: Media-Downloader-macOS-x64
+          - name: Windows x64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            bundle: nsis
+            asset: Media-Downloader-Windows-x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check release version and web files
+        shell: bash
+        run: |
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          node --check web/language.js
+          node --check web/app.js
+          rustup target add ${{ matrix.target }}
+
+      - name: Run unit tests
+        if: matrix.target != 'x86_64-apple-darwin'
+        run: cargo test --release --locked --manifest-path src-tauri/Cargo.toml --target ${{ matrix.target }}
+
+      - name: Bundle
+        run: npx --yes @tauri-apps/cli@2.13.1 build --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundle }} -- --locked
+
+      - name: Verify the Mac disk image
+        if: runner.os == 'macOS'
+        run: |
+          mkdir packages
+          dmg=(src-tauri/target/${{ matrix.target }}/release/bundle/dmg/*.dmg)
+          hdiutil verify "${dmg[0]}"
+          file "src-tauri/target/${{ matrix.target }}/release/media-downloader"
+          cp "${dmg[0]}" packages/${{ matrix.asset }}.dmg
+
+      - name: Package Windows installer and standalone executable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bin = 'src-tauri/target/${{ matrix.target }}/release'
+          $installer = Get-ChildItem "$bin/bundle/nsis/*-setup.exe"
+          $version = (Get-Content 'src-tauri/tauri.conf.json' -Raw | ConvertFrom-Json).version
+          if ($installer.Count -ne 1 -or $installer.VersionInfo.ProductVersion -ne $version) { throw 'Unexpected installer' }
+          New-Item -ItemType Directory packages
+          Copy-Item -LiteralPath $installer.FullName -Destination packages/Media-Downloader-Setup-x64.exe
+          Copy-Item -LiteralPath "$bin/media-downloader.exe" -Destination 'Media Downloader.exe'
+          Compress-Archive -LiteralPath 'Media Downloader.exe' -DestinationPath packages/${{ matrix.asset }}.zip
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.asset }}
+          path: packages/*
+          if-no-files-found: error
+          retention-days: 7
